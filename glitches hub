@@ -1,0 +1,63 @@
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+
+local Window = WindUI:CreateWindow({
+    Title = "Glitches Thingy",
+    Author = "by Silent (Chaz)",
+    Folder = "GlitchesThingy",
+    Icon = "zap",
+    Theme = "Dark",
+    Size = UDim2.fromOffset(580, 460),
+})
+
+local Tab = Window:Tab({
+    Title = "Roblox Glitches",
+    Icon = "layout-grid",
+})
+
+Tab:Button({
+    Title = "CCR (Corner Clip Revival)",
+    Desc = "revival of corner clip (kinda unstable)",
+    Callback = function()
+        local url = "https://raw.githubusercontent.com/gribochek1273lol/Roblox-glitches-hub/refs/heads/main/Corner%20Clip%20Revival%20(not%20ai)"
+        local ok, err = pcall(function()
+            loadstring(game:HttpGet(url))()
+        end)
+        if ok then
+            WindUI:Notify({
+                Title = "CCR",
+                Content = "successfully loaded! Press Q to clip on pc!",
+                Duration = 4,
+            })
+        else
+            WindUI:Notify({
+                Title = "Error",
+                Content = tostring(err),
+                Duration = 4,
+            })
+        end
+    end,
+})
+
+Tab:Button({
+    Title = "Speed Macro",
+    Desc = "speed macro copy, kinda op",
+    Callback = function()
+        local url = "https://raw.githubusercontent.com/gribochek1273lol/Roblox-glitches-hub/refs/heads/main/speed%20macro%20(aivibecodee)"
+        local ok, err = pcall(function()
+            loadstring(game:HttpGet(url))()
+        end)
+        if ok then
+            WindUI:Notify({
+                Title = "Speed Macro",
+                Content = "successfully executed, press off to stop it mid air",
+                Duration = 4,
+            })
+        else
+            WindUI:Notify({
+                Title = "Error",
+                Content = tostring(err),
+                Duration = 4,
+            })
+        end
+    end,
+})
