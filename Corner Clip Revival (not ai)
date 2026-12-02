@@ -1,3 +1,4 @@
+-- this works on pc too, press Q to clip
 local plr = game:GetService("Players").LocalPlayer
 local cg = game:GetService("CoreGui")
 local ts = game:GetService("TweenService")
