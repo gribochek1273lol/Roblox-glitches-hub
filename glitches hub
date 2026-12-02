@@ -9,12 +9,12 @@ local Window = WindUI:CreateWindow({
     Size = UDim2.fromOffset(580, 460),
 })
 
-local Tab = Window:Tab({
+local Tab1 = Window:Tab({
     Title = "Roblox Glitches",
     Icon = "layout-grid",
 })
 
-Tab:Button({
+Tab1:Button({
     Title = "CCR (Corner Clip Revival)",
     Desc = "revival of corner clip (kinda unstable)",
     Callback = function()
@@ -38,7 +38,7 @@ Tab:Button({
     end,
 })
 
-Tab:Button({
+Tab1:Button({
     Title = "Speed Macro",
     Desc = "speed macro copy, kinda op",
     Callback = function()
@@ -51,6 +51,35 @@ Tab:Button({
                 Title = "Speed Macro",
                 Content = "successfully executed, press off to stop it mid air",
                 Duration = 4,
+            })
+        else
+            WindUI:Notify({
+                Title = "Error",
+                Content = tostring(err),
+                Duration = 4,
+            })
+        end
+    end,
+})
+
+local Tab2 = Window:Tab({
+    Title = "Flood Escape 2 Glitches",
+    Icon = "waves",
+})
+
+Tab2:Button({
+    Title = "Stomp Bounce (DIVE)",
+    Desc = "Do stomp bounce easily! Dive to do it",
+    Callback = function()
+        local url = "https://raw.githubusercontent.com/gribochek1273lol/Roblox-glitches-hub/refs/heads/main/fe2%20stomp%20bounce%20with%20combo%20(ai)"
+        local ok, err = pcall(function()
+            loadstring(game:HttpGet(url))()
+        end)
+        if ok then
+            WindUI:Notify({
+                Title = "Stomp Bounce",
+                Content = "successfully executed. To do it, enable script and dive and dive and dive.. this has combo, u can jump up to 30+ studs!",
+                Duration = 6,
             })
         else
             WindUI:Notify({
