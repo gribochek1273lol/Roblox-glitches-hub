@@ -9,31 +9,18 @@ local Window = WindUI:CreateWindow({
     Size = UDim2.fromOffset(580, 460),
 })
 
-local Tab1 = Window:Tab({
-    Title = "Roblox Glitches",
-    Icon = "layout-grid",
-})
+local Tab1 = Window:Tab({ Title = "Roblox Glitches", Icon = "layout-grid" })
 
 Tab1:Button({
     Title = "CCR (Corner Clip Revival)",
     Desc = "revival of corner clip (kinda unstable)",
     Callback = function()
         local url = "https://raw.githubusercontent.com/gribochek1273lol/Roblox-glitches-hub/refs/heads/main/Corner%20Clip%20Revival%20(not%20ai)"
-        local ok, err = pcall(function()
-            loadstring(game:HttpGet(url))()
-        end)
+        local ok, err = pcall(function() loadstring(game:HttpGet(url))() end)
         if ok then
-            WindUI:Notify({
-                Title = "CCR",
-                Content = "successfully loaded! Press Q to clip on pc!",
-                Duration = 4,
-            })
+            WindUI:Notify({ Title = "CCR", Content = "successfully loaded! Press Q to clip on pc!", Duration = 4 })
         else
-            WindUI:Notify({
-                Title = "Error",
-                Content = tostring(err),
-                Duration = 4,
-            })
+            WindUI:Notify({ Title = "Error", Content = tostring(err), Duration = 4 })
         end
     end,
 })
@@ -43,50 +30,71 @@ Tab1:Button({
     Desc = "speed macro copy, kinda op",
     Callback = function()
         local url = "https://raw.githubusercontent.com/gribochek1273lol/Roblox-glitches-hub/refs/heads/main/speed%20macro%20(aivibecodee)"
-        local ok, err = pcall(function()
-            loadstring(game:HttpGet(url))()
-        end)
+        local ok, err = pcall(function() loadstring(game:HttpGet(url))() end)
         if ok then
-            WindUI:Notify({
-                Title = "Speed Macro",
-                Content = "successfully executed, press off to stop it mid air",
-                Duration = 4,
-            })
+            WindUI:Notify({ Title = "Speed Macro", Content = "successfully executed, press off to stop it mid air", Duration = 4 })
         else
-            WindUI:Notify({
-                Title = "Error",
-                Content = tostring(err),
-                Duration = 4,
-            })
+            WindUI:Notify({ Title = "Error", Content = tostring(err), Duration = 4 })
         end
     end,
 })
 
-local Tab2 = Window:Tab({
-    Title = "Flood Escape 2 Glitches",
-    Icon = "waves",
+Tab1:Button({
+    Title = "Wallhop Assist",
+    Desc = "auto camera flick + infinite jump",
+    Callback = function()
+        local url = "https://raw.githubusercontent.com/gribochek1273lol/Roblox-glitches-hub/refs/heads/main/wallhop"
+        local ok, err = pcall(function() loadstring(game:HttpGet(url))() end)
+        if ok then
+            WindUI:Notify({ Title = "Wallhop", Content = "successfully loaded! Button W on screen", Duration = 4 })
+        else
+            WindUI:Notify({ Title = "Error", Content = tostring(err), Duration = 4 })
+        end
+    end,
 })
+
+Tab1:Button({
+    Title = "Glide Assist",
+    Desc = "slide and climb walls",
+    Callback = function()
+        local url = "https://raw.githubusercontent.com/gribochek1273lol/Roblox-glitches-hub/refs/heads/main/gliding%20on%20wall"
+        local ok, err = pcall(function() loadstring(game:HttpGet(url))() end)
+        if ok then
+            WindUI:Notify({ Title = "Glide", Content = "successfully loaded! Press G to toggle", Duration = 4 })
+        else
+            WindUI:Notify({ Title = "Error", Content = tostring(err), Duration = 4 })
+        end
+    end,
+})
+
+local Tab2 = Window:Tab({ Title = "Flood Escape 2", Icon = "waves" })
 
 Tab2:Button({
     Title = "Stomp Bounce (DIVE)",
     Desc = "Do stomp bounce easily! Dive to do it",
     Callback = function()
         local url = "https://raw.githubusercontent.com/gribochek1273lol/Roblox-glitches-hub/refs/heads/main/fe2%20stomp%20bounce%20with%20combo%20(ai)"
-        local ok, err = pcall(function()
-            loadstring(game:HttpGet(url))()
-        end)
+        local ok, err = pcall(function() loadstring(game:HttpGet(url))() end)
         if ok then
-            WindUI:Notify({
-                Title = "Stomp Bounce",
-                Content = "successfully executed. To do it, enable script and dive and dive and dive.. this has combo, u can jump up to 30+ studs!",
-                Duration = 6,
-            })
+            WindUI:Notify({ Title = "Stomp Bounce", Content = "successfully executed. Dive and dive and dive..", Duration = 6 })
         else
-            WindUI:Notify({
-                Title = "Error",
-                Content = tostring(err),
-                Duration = 4,
-            })
+            WindUI:Notify({ Title = "Error", Content = tostring(err), Duration = 4 })
+        end
+    end,
+})
+
+local Tab3 = Window:Tab({ Title = "Visuals", Icon = "eye" })
+
+Tab3:Button({
+    Title = "Player ESP",
+    Desc = "box, name, health",
+    Callback = function()
+        local url = "https://raw.githubusercontent.com/gribochek1273lol/Roblox-glitches-hub/refs/heads/main/esp"
+        local ok, err = pcall(function() loadstring(game:HttpGet(url))() end)
+        if ok then
+            WindUI:Notify({ Title = "ESP", Content = "ESP loaded successfully!", Duration = 4 })
+        else
+            WindUI:Notify({ Title = "Error", Content = tostring(err), Duration = 4 })
         end
     end,
 })
