@@ -1,0 +1,121 @@
+local Players = game:GetService("Players")
+local rs = game:GetService("RunService")
+local camera = workspace.CurrentCamera
+local plr = Players.LocalPlayer
+
+local cfg = {
+    Enabled = true,
+    BoxColor = Color3.fromRGB(255, 50, 50),
+    NameColor = Color3.fromRGB(255, 255, 255),
+    HealthColor = Color3.fromRGB(50, 255, 50),
+    TextSize = 14,
+}
+
+local espCache = {}
+
+local function createESP(player)
+    if player == plr then return end
+
+    local box = Drawing.new("Square")
+    box.Thickness = 1
+    box.Filled = false
+    box.Color = cfg.BoxColor
+    box.Visible = false
+
+    local name = Drawing.new("Text")
+    name.Size = cfg.TextSize
+    name.Center = true
+    name.Outline = true
+    name.Color = cfg.NameColor
+    name.Visible = false
+
+    local healthBg = Drawing.new("Line")
+    healthBg.Thickness = 3
+    healthBg.Color = Color3.fromRGB(0, 0, 0)
+    healthBg.Visible = false
+
+    local healthBar = Drawing.new("Line")
+    healthBar.Thickness = 3
+    healthBar.Color = cfg.HealthColor
+    healthBar.Visible = false
+
+    espCache[player] = {
+        box = box,
+        name = name,
+        healthBg = healthBg,
+        healthBar = healthBar,
+    }
+end
+
+local function removeESP(player)
+    if espCache[player] then
+        espCache[player].box:Remove()
+        espCache[player].name:Remove()
+        espCache[player].healthBg:Remove()
+        espCache[player].healthBar:Remove()
+        espCache[player] = nil
+    end
+end
+
+for _, player in ipairs(Players:GetPlayers()) do
+    createESP(player)
+end
+Players.PlayerAdded:Connect(createESP)
+Players.PlayerRemoving:Connect(removeESP)
+
+rs.RenderStepped:Connect(function()
+    if not cfg.Enabled then
+        for _, esp in pairs(espCache) do
+            esp.box.Visible = false
+            esp.name.Visible = false
+            esp.healthBg.Visible = false
+            esp.healthBar.Visible = false
+        end
+        return
+    end
+
+    for player, esp in pairs(espCache) do
+        local char = player.Character
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+
+        if hrp and hum and hum.Health > 0 then
+            local screenPos, onScreen = camera:WorldToViewportPoint(hrp.Position)
+            
+            if onScreen then
+                local distance = (camera.CFrame.Position - hrp.Position).Magnitude
+                local height = math.clamp(1500 / distance, 20, 500)
+                local width = height * 0.6
+
+                esp.box.Size = Vector2.new(width, height)
+                esp.box.Position = Vector2.new(screenPos.X - width / 2, screenPos.Y - height / 2)
+                esp.box.Visible = true
+
+                esp.name.Text = player.Name
+                esp.name.Position = Vector2.new(screenPos.X, screenPos.Y - height / 2 - 20)
+                esp.name.Visible = true
+
+                local healthPercent = hum.Health / hum.MaxHealth
+                local barX = screenPos.X - width / 2 - 6
+
+                esp.healthBg.From = Vector2.new(barX, screenPos.Y - height / 2)
+                esp.healthBg.To = Vector2.new(barX, screenPos.Y + height / 2)
+                esp.healthBg.Visible = true
+
+                esp.healthBar.From = Vector2.new(barX, screenPos.Y + height / 2 - (height * healthPercent))
+                esp.healthBar.To = Vector2.new(barX, screenPos.Y + height / 2)
+                esp.healthBar.Visible = true
+            else
+                esp.box.Visible = false
+                esp.name.Visible = false
+                esp.healthBg.Visible = false
+                esp.healthBar.Visible = false
+            end
+        else
+            esp.box.Visible = false
+            esp.name.Visible = false
+            esp.healthBg.Visible = false
+            esp.healthBar.Visible = false
+        end
+    end
+end)
