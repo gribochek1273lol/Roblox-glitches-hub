@@ -83,6 +83,20 @@ Tab2:Button({
     end,
 })
 
+Tab2:Button({
+    Title = "SB Macro (Stomp Bounce)",
+    Desc = "Auto jump + Q/E macro",
+    Callback = function()
+        local url = "https://raw.githubusercontent.com/gribochek1273lol/Roblox-glitches-hub/refs/heads/main/stomp%20bounce%20macro"
+        local ok, err = pcall(function() loadstring(game:HttpGet(url))() end)
+        if ok then
+            WindUI:Notify({ Title = "SB Macro", Content = "Loaded! Button SB on screen", Duration = 4 })
+        else
+            WindUI:Notify({ Title = "Error", Content = tostring(err), Duration = 4 })
+        end
+    end,
+})
+
 local Tab3 = Window:Tab({ Title = "Visuals", Icon = "eye" })
 
 Tab3:Button({
@@ -97,4 +111,21 @@ Tab3:Button({
             WindUI:Notify({ Title = "Error", Content = tostring(err), Duration = 4 })
         end
     end,
+})
+
+local Tab4 = Window:Tab({ Title = "Changelog", Icon = "history" })
+
+Tab4:Paragraph({
+    Title = "UPDATE 1.0.0",
+    Desc = "Initial release.\nAdded CCR (Corner Clip Revival).\nAdded Speed Macro.\nAdded Wallhop Assist.\nAdded Glide Assist.\nAdded Player ESP."
+})
+
+Tab4:Paragraph({
+    Title = "UPDATE 1.1.0",
+    Desc = "Added Flood Escape 2 tab.\nAdded Stomp Bounce (DIVE)."
+})
+
+Tab4:Paragraph({
+    Title = "UPDATE 1.2.0",
+    Desc = "Added SB Macro (Auto jump + Q/E) for Stomp Bounce."
 })
